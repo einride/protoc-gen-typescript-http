@@ -86,6 +86,10 @@ endif
 go-test: $(sagefile)
 	@$(sagefile) GoTest
 
+.PHONY: go-vuln-check
+go-vuln-check: $(sagefile)
+	@$(sagefile) GoVulnCheck
+
 .PHONY: semantic-release
 semantic-release: $(sagefile)
 ifndef repo
