@@ -53,12 +53,21 @@ func GoTest(ctx context.Context) error {
 
 func GoLint(ctx context.Context) error {
 	sg.Logger(ctx).Println("linting Go files...")
-	return sggolangcilintv2.Run(ctx, sggolangcilintv2.Config{})
+	return sggolangcilintv2.Run(ctx, golangciLintConfig())
 }
 
 func GoLintFix(ctx context.Context) error {
 	sg.Logger(ctx).Println("fixing Go files...")
-	return sggolangcilintv2.Fix(ctx, sggolangcilintv2.Config{})
+	return sggolangcilintv2.Fix(ctx, golangciLintConfig())
+}
+
+// golangciLintConfig skips the tools directory, since npm packages that Sage
+// installs there, such as flatted, can ship Go files.
+func golangciLintConfig() sggolangcilintv2.Config {
+	return sggolangcilintv2.Config{
+		LintersExclusionsPaths:    []string{".sage/tools/"},
+		FormattersExclusionsPaths: []string{".sage/tools/"},
+	}
 }
 
 func FormatMarkdown(ctx context.Context) error {
