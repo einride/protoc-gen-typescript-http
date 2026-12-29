@@ -43,7 +43,11 @@ func typeFromField(pkg protoreflect.FullName, field protoreflect.FieldDescriptor
 
 func namedTypeFromField(pkg protoreflect.FullName, field protoreflect.FieldDescriptor) Type {
 	switch field.Kind() {
-	case protoreflect.StringKind, protoreflect.BytesKind:
+	case
+		protoreflect.StringKind,
+		protoreflect.BytesKind,
+		protoreflect.Uint64Kind,
+		protoreflect.Fixed64Kind:
 		return Type{IsNamed: true, Name: "string"}
 	case protoreflect.BoolKind:
 		return Type{IsNamed: true, Name: "boolean"}
@@ -51,10 +55,8 @@ func namedTypeFromField(pkg protoreflect.FullName, field protoreflect.FieldDescr
 		protoreflect.Int32Kind,
 		protoreflect.Int64Kind,
 		protoreflect.Uint32Kind,
-		protoreflect.Uint64Kind,
 		protoreflect.DoubleKind,
 		protoreflect.Fixed32Kind,
-		protoreflect.Fixed64Kind,
 		protoreflect.Sfixed32Kind,
 		protoreflect.Sfixed64Kind,
 		protoreflect.Sint32Kind,

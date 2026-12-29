@@ -23,7 +23,7 @@ export type Message = {
   // uint32
   uint32: number | undefined;
   // uint64
-  uint64: number | undefined;
+  uint64: string | undefined;
   // sint32
   sint32: number | undefined;
   // sint64
@@ -31,7 +31,7 @@ export type Message = {
   // fixed32
   fixed32: number | undefined;
   // fixed64
-  fixed64: number | undefined;
+  fixed64: string | undefined;
   // sfixed32
   sfixed32: number | undefined;
   // sfixed64
@@ -57,7 +57,7 @@ export type Message = {
   // optional uint32
   optionalUint32?: number;
   // optional uint64
-  optionalUint64?: number;
+  optionalUint64?: string;
   // optional sint32
   optionalSint32?: number;
   // optional sint64
@@ -65,7 +65,7 @@ export type Message = {
   // optional fixed32
   optionalFixed32?: number;
   // optional fixed64
-  optionalFixed64?: number;
+  optionalFixed64?: string;
   // optional sfixed32
   optionalSfixed32?: number;
   // optional sfixed64
@@ -91,7 +91,7 @@ export type Message = {
   // repeated_uint32
   repeatedUint32: number[] | undefined;
   // repeated_uint64
-  repeatedUint64: number[] | undefined;
+  repeatedUint64: string[] | undefined;
   // repeated_sint32
   repeatedSint32: number[] | undefined;
   // repeated_sint64
@@ -99,7 +99,7 @@ export type Message = {
   // repeated_fixed32
   repeatedFixed32: number[] | undefined;
   // repeated_fixed64
-  repeatedFixed64: number[] | undefined;
+  repeatedFixed64: string[] | undefined;
   // repeated_sfixed32
   repeatedSfixed32: number[] | undefined;
   // repeated_sfixed64
